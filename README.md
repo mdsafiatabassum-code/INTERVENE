@@ -8,9 +8,8 @@ Built for **PromptWars × Quad Bengaluru** (Hack2Skill · Google for Developers 
 
 | | |
 |---|---|
-| 🌐 **Live demo** | `[ADD DEPLOYED URL]` |
-| 💻 **Repository** | `[ADD GITHUB URL]` |
-| 💼 **LinkedIn post** | `[ADD LINKEDIN URL]` |
+| 💻 **Repository** |[ (https://github.com/mdsafiatabassum-code/INTERVENE)` |
+| 💼 **LinkedIn post** | www.linkedin.com/in/mohammed-safia-tabassum-b93537384 |
 
 ---
 
