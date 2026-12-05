@@ -1,239 +1,214 @@
-# INTERVENE
+# 🛡️ INTERVENE
+
 ### Detect Manipulation. Break the Pressure. Protect Yourself.
 
-**INTERVENE** is an AI-powered fraud prevention platform designed to help people recognize scams, understand psychological manipulation, and take safe action before losing money, personal information, or control.
+**INTERVENE** is an AI-powered scam detection and psychological fraud intervention platform. It helps people recognise a scam, understand how the scammer is manipulating their emotions, and take safe action before they lose money, personal information or control.
 
-Instead of simply labeling messages as suspicious, INTERVENE explains **how scammers manipulate victims, why their tactics work, and what users should do next.**
+Built for **PromptWars × Quad Bengaluru** (Hack2Skill · Google for Developers · Quad AI), challenge **Fraud Shield: Fighting AI-Powered Scams**.
 
----
-
-## 🚨 The Problem
-
-Modern scams increasingly rely on psychological manipulation rather than technical exploits.
-
-Scammers use:
-- Fear and urgency
-- Authority impersonation
-- Emotional manipulation
-- Isolation and secrecy
-- Financial pressure
-- Requests for OTPs, credentials, or sensitive information
-
-Victims are often pressured into making decisions before they have time to verify the situation.
-
-Traditional scam detection tools may identify suspicious content but often fail to address the psychological pressure influencing the victim.
-
-## 💡 Our Solution
-
-INTERVENE introduces an intelligent intervention layer between scam detection and victim decision-making.
-
-It analyzes suspicious conversations and helps users understand the manipulation behind them, recognize warning signs, and safely disengage.
-
-### Our Approach
-
-**DETECT → EXPLAIN → INTERVENE**
-
-- **Detect:** Identify suspicious patterns and potential social-engineering tactics.
-- **Explain:** Reveal the psychological manipulation and suspicious claims.
-- **Intervene:** Provide practical, context-aware steps to regain control and avoid harm.
-
----
-
-## ✨ Key Features
-
-### 🧠 AI Scam Analysis
-Analyze suspicious messages, conversation transcripts, and supported audio inputs using AI-powered analysis.
-
-### 🎭 Psychological Manipulation Intelligence
-Identify potential tactics such as:
-- Fear
-- Urgency
-- Authority impersonation
-- Emotional coercion
-- Isolation
-- Financial pressure
-
-### 🚨 Panic Break
-A focused intervention experience for high-risk situations that helps users pause, recognize warning signs, and take immediate protective action.
-
-### ⏱️ 30-Second Escape Plan
-Provides practical steps to help users safely exit suspicious interactions and prevent financial or personal information loss.
-
-### 💬 Safe Response Generator
-Generate calm, assertive responses to suspicious callers or messages, helping users disengage without escalating the situation.
-
-### 🔍 Trust Gap Analysis
-Highlights what the suspicious person is asking the user to believe, what remains unverified, and how to verify it safely.
-
-### 🎮 Interactive Scam Simulator
-Explore fictional scam scenarios, identify suspicious statements, and learn how manipulation works through interactive experiences.
-
-### 📋 Incident History
-Review previous analyses and track reported suspicious interactions, with locally stored history where supported.
-
-### 🛡️ Safety Center
-Access practical fraud-prevention guidance, verification practices, and relevant reporting resources.
-
----
-
-## 🧩 What Makes INTERVENE Different?
-
-| Traditional Scam Detection | INTERVENE |
+| | |
 |---|---|
-| Flags suspicious content | Explains manipulation tactics |
-| Focuses on identifying scams | Focuses on protecting decision-making |
-| Provides warnings | Provides actionable interventions |
-| Detects suspicious patterns | Helps users understand psychological pressure |
-| Reactive detection | Prevention-oriented guidance |
-
-**INTERVENE doesn't just ask whether something is suspicious. It helps users understand why they are being pressured and what they can do about it.**
+| 🌐 **Live demo** | `[ADD DEPLOYED URL]` |
+| 💻 **Repository** | `[ADD GITHUB URL]` |
+| 💼 **LinkedIn post** | `[ADD LINKEDIN URL]` |
 
 ---
 
-## 🏗️ Technology Stack
+## 📌 Overview
 
-> Update this section to reflect the exact technologies and integrations used in your implementation.
+Most scam tools stop at a label: *"suspicious"*. But a person on a call with a fake "CBI officer" does not need a label. They need someone to break the pressure.
 
-- **Frontend:** React / TypeScript
-- **Styling:** Modern responsive UI and component-based design
-- **AI:** Google Gemini API
-- **Development Platform:** Google AI Studio
-- **Data Persistence:** Browser-based storage where implemented
-- **Audio Processing:** Supported transcription and audio-analysis integrations, where configured
+INTERVENE follows three stages:
 
----
+> **DETECT → EXPLAIN → INTERVENE**
 
-## 🔄 How It Works
+1. **Detect:** analyses suspicious messages, conversations, transcripts and supported audio inputs for scam indicators.
+2. **Explain:** shows what the scammer wants the victim to believe, feel and do, and which psychological tactic is being used.
+3. **Intervene:** gives calm, practical steps so the person can safely disengage.
 
-1. The user submits a suspicious message, conversation, transcript, or supported audio input.
-2. INTERVENE analyzes the content for potential scam indicators and manipulation tactics.
-3. The platform identifies suspicious claims, pressure techniques, and requests for sensitive information.
-4. AI-generated explanations help the user understand why the interaction may be risky.
-5. INTERVENE presents practical safety recommendations and possible responses.
-6. The user can independently verify the situation or seek trusted assistance.
+## ⚠️ The problem
 
----
+Scams in India no longer look like scams: a call from "the police", a message from "your bank", a voice that sounds like someone you love. Every scam has two stages:
 
-## 🎯 Use Cases
+- **The approach:** a call, SMS, WhatsApp message, video call, email, fake website or ad, posing as police, a bank, a courier, an employer or a family member.
+- **The hook:** trust and panic through official-sounding names, AI-generated voices and faces, threats, deadlines, and pressure to stay on the line and keep it secret.
 
-- Suspicious banking calls
-- Fake customer support interactions
-- Digital arrest and law-enforcement impersonation scams
-- OTP and credential theft attempts
-- Investment and financial fraud
-- Emotional manipulation and impersonation scams
-- Suspicious messages involving urgency or secrecy
+The victims are often elderly parents, first-time smartphone users, students and job seekers, who are scared, rushed and alone at the moment it matters.
 
----
+## 💡 Our solution
 
-## 🇮🇳 Safety & Reporting Resources
+INTERVENE targets **the hook**. It works in the moment pressure is applied, and focuses on the *manipulation* rather than only the *content*. By naming fear, urgency, fake authority, isolation and financial pressure as they happen, it helps people regain the calm they need to make a safe decision.
 
-If you suspect financial cyber fraud in India:
+## ⚙️ How INTERVENE works
 
-- **Cybercrime Helpline:** 1930
-- **Official Cybercrime Reporting Portal:** https://cybercrime.gov.in/
+```mermaid
+flowchart LR
+  A[Suspicious message, transcript or audio] --> B[AI scam analysis]
+  B --> C[Manipulation tactics identified]
+  C --> D[Trust Gap Analysis]
+  D --> E{High risk?}
+  E -->|Yes| F[Panic Break + 30-Second Escape Plan]
+  E -->|No| G[Explanation + safer next steps]
+  F --> H[Safe Response Generator]
+  G --> H
+  H --> I[Incident History + Safety Center]
+```
 
-Contact your bank immediately if financial credentials or funds may have been compromised.
+## ✨ Key features
 
-Always independently verify suspicious claims through official channels.
+| # | Feature | What it does |
+|---|---|---|
+| 1 | **AI Scam Analysis** | Analyses suspicious messages, conversation transcripts and supported audio inputs |
+| 2 | **Psychological Manipulation Intelligence** | Identifies fear, urgency, authority impersonation, emotional coercion, isolation and financial pressure |
+| 3 | **Panic Break** | A focused, distraction-free intervention screen when a high-risk interaction is detected |
+| 4 | **30-Second Escape Plan** | Immediate, actionable safety instructions the user can follow right away |
+| 5 | **Safe Response Generator** | Generates calm, assertive replies to suspicious communications |
+| 6 | **Trust Gap Analysis** | Highlights suspicious claims, missing verification and safer actions |
+| 7 | **Family Verification Mode** | Encourages independent verification of emergency claims through trusted contacts |
+| 8 | **Scam Conversation Replay** | Shows how manipulation tactics develop across a conversation |
+| 9 | **Interactive Scam Simulator** | Teaches scam techniques through fictional, interactive scenarios |
+| 10 | **Incident History** | Lets users review earlier analyses |
+| 11 | **Safety Center** | Fraud-prevention guidance and relevant cybercrime reporting resources |
 
----
+> 📝 *Maintainer note: delete any row above for a feature that is not in the deployed build, or move it to [Future enhancements](#-future-enhancements).*
 
-## 🔐 Privacy & Security
+## 🆚 What makes INTERVENE different
 
-INTERVENE is designed with privacy-conscious principles:
+| Typical scam checker | INTERVENE |
+|---|---|
+| Labels content as safe or unsafe | Explains **how** the person is being manipulated |
+| Focuses on the message | Focuses on the **person under pressure** |
+| Ends at a warning | Continues with an escape plan and a safe reply |
+| Static advice | Interactive simulator and conversation replay for learning |
+| Treats each scan alone | Trust gap analysis plus family verification, so the user is not alone |
 
-- Avoid unnecessary collection of sensitive personal information.
-- Store incident history locally where implemented.
-- Do not retain raw audio by default unless explicitly supported and disclosed.
-- Protect API credentials using appropriate server-side configuration.
-- Require user consent before initiating external sharing or alert actions.
-- Clearly communicate limitations of AI-generated analysis.
+## 🧰 Technology stack
 
----
+> ⚠️ This list must match the real code. Fill each row from `package.json` and the source tree, and remove anything that is not used. Nothing here is assumed.
 
-## ⚠️ Disclaimer
+| Layer | Technology |
+|---|---|
+| Front end | `[CONFIRM: framework / language / build tool / styling]` |
+| AI model | `[CONFIRM: e.g. Google Gemini API, and which model]` |
+| Audio input | `[CONFIRM: browser speech recognition, an API, or file upload; remove if not implemented]` |
+| Back end / API layer | `[CONFIRM: serverless function, server, or none (client-side calls)]` |
+| Data storage | `[CONFIRM: e.g. browser storage for Incident History, or none]` |
+| Hosting | `[CONFIRM]` |
 
-INTERVENE is an educational and fraud-prevention assistance tool.
+## 🏗️ System architecture
 
-AI-generated results may be inaccurate and should not be treated as definitive proof that an interaction is fraudulent or legitimate.
+```mermaid
+flowchart TB
+  subgraph Client
+    UI[User interface]
+    HIST[Incident History]
+  end
+  subgraph AI
+    LLM[AI model: scam and manipulation analysis]
+  end
+  UI -->|input text / transcript / audio| LLM
+  LLM -->|structured analysis| UI
+  UI --> HIST
+```
 
-Users should independently verify suspicious communications through trusted official channels.
+*Update this diagram if your build adds a back end, database or other services.*
 
-INTERVENE does not replace banks, law enforcement, or professional cybercrime investigation services.
+## 🧭 Step-by-step user journey
 
----
+1. **Input:** the user pastes a message or transcript, or provides supported audio.
+2. **Detect:** INTERVENE analyses it for scam indicators.
+3. **Explain:** it shows the manipulation tactics in use and what the scammer wants the user to believe, feel and do.
+4. **Trust gap:** it lists the unverified claims and what should be checked independently.
+5. **Intervene:** if risk is high, **Panic Break** opens with the **30-Second Escape Plan**.
+6. **Respond safely:** the user can generate a calm reply, or verify through a trusted contact with **Family Verification Mode**.
+7. **Learn and report:** the user can replay the conversation, try the simulator, review Incident History and use the Safety Center to report to the cybercrime helpline.
 
-## 🚀 Getting Started
+## 🌍 Use cases
 
-### Prerequisites
+- A parent receives a call from a "police officer" threatening a "digital arrest".
+- A student gets a job offer asking for a registration fee.
+- A family member gets a "relative in trouble" message demanding urgent money.
+- A user gets a KYC or courier message with a deadline and a link.
+- Families and community groups use the simulator to practise before a real scam happens.
 
-- Node.js and npm, if required by the project
-- A Google Gemini API key, if the application uses Gemini directly
-- Git
+## 🔒 Privacy and security
 
-### Installation
+- API keys are never committed to the repository. Use environment variables only (see below).
+- Inputs may contain sensitive information. Avoid sharing OTPs, PINs, passwords or card numbers with any tool, including this one.
+- Incident History storage: `[CONFIRM: stored only in the user's browser / not stored / other]`.
+- Data sent to the AI provider: `[CONFIRM and state clearly what is sent]`.
+- The Simulator uses fictional scenarios only.
+
+## 🚀 Installation and setup
+
+> The commands below are the common defaults. **Check the `scripts` section of your `package.json` and correct them if they differ.**
+
+**Prerequisites**
+
+- Node.js `[CONFIRM version]` and npm
+- A Google Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) `[CONFIRM if Gemini is used]`
+
+**Clone and install**
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd YOUR_PROJECT_DIRECTORY
+git clone [ADD GITHUB URL]
+cd intervene
 npm install
 ```
 
-### Environment Configuration
+**Environment variables**
 
-Configure the required environment variables according to your implementation.
+Create a `.env` file in the project root (never commit it):
 
-Example:
+| Variable | Purpose |
+|---|---|
+| `[CONFIRM: e.g. GEMINI_API_KEY]` | API key for the AI model |
 
-```env
-GEMINI_API_KEY=your_api_key_here
-```
-
-**Security:** Never commit API keys or secrets to a public repository. Use server-side secrets or the deployment platform's secure environment-variable configuration.
-
-### Run Locally
+**Run locally**
 
 ```bash
 npm run dev
 ```
 
-Use the local URL displayed by your development server.
+**Build and deploy**
 
----
+```bash
+npm run build
+```
 
-## 🌍 Live Demo
+Deploy to `[CONFIRM host]` and add the same environment variables in the host's settings.
 
-**Deployed Application:** YOUR_DEPLOYED_URL
+## 🏆 Hackathon information
 
-**GitHub Repository:** YOUR_GITHUB_REPOSITORY_URL
+| | |
+|---|---|
+| **Event** | PromptWars × Quad Bengaluru |
+| **Organisers** | Hack2Skill · Google for Developers · Quad AI |
+| **Challenge** | Fraud Shield: Fighting AI-Powered Scams |
+| **Date** | 5 December 2026 |
+| **Format** | Solo, 3 hours, AI tools allowed |
+| **Built by** | `[ADD YOUR NAME]` |
 
----
+## 🔮 Future enhancements
 
-## 🏆 Hackathon Project
+*Anything not implemented in the current build belongs here.*
 
-Built for:
+- Real-time call audio analysis
+- Support for Hindi, Kannada and other Indian languages
+- WhatsApp forwarding so families can check messages instantly
+- Detection of fake websites, ads and payment links
+- Voice-clone awareness checks
+- Optional trusted-contact alerts
+- Evaluation against real scam datasets to measure accuracy
 
-**PromptWars × Quad Bengaluru | Hack2Skill | Google for Developers**
+## ⚖️ Disclaimer
 
-**Challenge:** Fraud Shield — Fighting AI-Powered Scams
+INTERVENE provides educational guidance, not legal, financial or law-enforcement advice. AI analysis can be wrong. It does not guarantee detection of every scam or protection from fraud. If you believe you are being scammed, stop engaging, contact your bank using the number on your card, and report it to the **National Cyber Crime Helpline 1930** or at [cybercrime.gov.in](https://cybercrime.gov.in).
 
----
+## 🌟 Project vision
 
-## 👥 Team
+Scammers succeed by taking away a person's time, calm and trust in the people around them. INTERVENE aims to give those back: to make the manipulation visible, the next safe step obvious, and the people who care about you easy to reach.
 
-**Project:** INTERVENE
+**INTERVENE is not just another scam detector. It helps people regain control before scammers succeed.**
 
-**Team Name:** YOUR_TEAM_NAME
-
----
-
-## 💚 Our Vision
-
-We believe people should never have to make critical decisions while being manipulated by fear, urgency, or pressure.
-
-INTERVENE aims to give people something scammers try to take away:
-
-**The time, clarity, and confidence to make a safe decision.**
-
-### Detect Manipulation. Break the Pressure. Protect Yourself.
+*Detect Manipulation. Break the Pressure. Protect Yourself.*
