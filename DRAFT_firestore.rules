@@ -1,0 +1,215 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Default-deny catch-all safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened global primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function parentUserExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    function isBoundedStringList(listVal, maxLen) {
+      return listVal is list &&
+        listVal.size() <= maxLen &&
+        (listVal.size() == 0 || (listVal[0] is string && listVal[0].size() <= 300));
+    }
+
+    // 3. Entity Validation Helpers (Anti-Update-Gap)
+    function isValidUserProfile(data, userId) {
+      return data.uid is string &&
+        data.uid.size() >= 1 &&
+        data.uid.size() <= 128 &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 200 &&
+        data.displayName is string &&
+        data.displayName.size() <= 120 &&
+        data.saveTranscriptText is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidIncidentRecord(data, userId, incidentId) {
+      return data.id is string &&
+        isValidId(data.id) &&
+        data.id == incidentId &&
+        data.userId is string &&
+        isValidId(data.userId) &&
+        data.userId == userId &&
+        data.userId == request.auth.uid &&
+        data.sourceType is string &&
+        data.sourceType.size() <= 32 &&
+        data.sourceType in ['transcript', 'audio_upload', 'microphone', 'demo', 'family_check'] &&
+        data.scamCategory is string &&
+        data.scamCategory.size() <= 200 &&
+        data.riskLevel is string &&
+        data.riskLevel.size() <= 16 &&
+        data.riskLevel in ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'] &&
+        data.riskScore is number &&
+        data.riskScore >= 0 &&
+        data.riskScore <= 100 &&
+        data.summary is string &&
+        data.summary.size() <= 1200 &&
+        data.transcriptSnippet is string &&
+        data.transcriptSnippet.size() <= 300 &&
+        data.requestedAction is string &&
+        data.requestedAction.size() <= 400 &&
+        data.safeResponse is string &&
+        data.safeResponse.size() <= 500 &&
+        isBoundedStringList(data.recommendedActions, 8) &&
+        isBoundedStringList(data.detectedTactics, 6) &&
+        data.isDemo is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTrustedContact(data, userId, contactId) {
+      return data.id is string &&
+        isValidId(data.id) &&
+        data.id == contactId &&
+        data.userId is string &&
+        isValidId(data.userId) &&
+        data.userId == userId &&
+        data.userId == request.auth.uid &&
+        data.name is string &&
+        data.name.size() >= 1 &&
+        data.name.size() <= 100 &&
+        data.relationship is string &&
+        data.relationship.size() >= 1 &&
+        data.relationship.size() <= 60 &&
+        data.preferredChannel is string &&
+        data.preferredChannel.size() <= 20 &&
+        data.preferredChannel in ['sms', 'whatsapp', 'email', 'call'] &&
+        data.note is string &&
+        data.note.size() <= 240 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        incoming().keys().hasAll(['uid', 'email', 'displayName', 'saveTranscriptText', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['uid', 'email', 'displayName', 'saveTranscriptText', 'createdAt', 'updatedAt']) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'saveTranscriptText', 'updatedAt']);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // Subcollection: Incident Records
+      match /incidents/{incidentId} {
+        allow get: if isValidId(userId) && isValidId(incidentId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+
+        allow create: if isValidId(userId) &&
+          isValidId(incidentId) &&
+          isOwner(userId) &&
+          incoming().keys().hasAll([
+            'id', 'userId', 'sourceType', 'scamCategory', 'riskLevel', 'riskScore',
+            'summary', 'transcriptSnippet', 'requestedAction', 'safeResponse',
+            'recommendedActions', 'detectedTactics', 'isDemo', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'id', 'userId', 'sourceType', 'scamCategory', 'riskLevel', 'riskScore',
+            'summary', 'transcriptSnippet', 'requestedAction', 'safeResponse',
+            'recommendedActions', 'detectedTactics', 'isDemo', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidIncidentRecord(incoming(), userId, incidentId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          parentUserExists(userId);
+
+        allow update: if isValidId(userId) &&
+          isValidId(incidentId) &&
+          isOwner(userId) &&
+          isValidIncidentRecord(incoming(), userId, incidentId) &&
+          incoming().id == existing().id &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'scamCategory', 'summary', 'transcriptSnippet', 'safeResponse', 'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId) && isValidId(incidentId) && isOwner(userId);
+      }
+
+      // Subcollection: Trusted Contacts
+      match /trustedContacts/{contactId} {
+        allow get: if isValidId(userId) && isValidId(contactId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+
+        allow create: if isValidId(userId) &&
+          isValidId(contactId) &&
+          isOwner(userId) &&
+          incoming().keys().hasAll([
+            'id', 'userId', 'name', 'relationship', 'preferredChannel', 'note', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'id', 'userId', 'name', 'relationship', 'preferredChannel', 'note', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidTrustedContact(incoming(), userId, contactId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          parentUserExists(userId);
+
+        allow update: if isValidId(userId) &&
+          isValidId(contactId) &&
+          isOwner(userId) &&
+          isValidTrustedContact(incoming(), userId, contactId) &&
+          incoming().id == existing().id &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'relationship', 'preferredChannel', 'note', 'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId) && isValidId(contactId) && isOwner(userId);
+      }
+    }
+  }
+}

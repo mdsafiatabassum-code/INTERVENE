@@ -1,0 +1,6 @@
+{
+  "name": "INTERVENE",
+  "description": "AI-powered scam detection and psychological fraud intervention platform. Detect manipulation, break the pressure, and protect yourself.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

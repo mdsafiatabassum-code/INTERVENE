@@ -1,0 +1,200 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user safety preferences and profile metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "saveTranscriptText": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "saveTranscriptText", "createdAt", "updatedAt"]
+    },
+    "IncidentRecord": {
+      "title": "IncidentRecord",
+      "description": "User-scoped scam analysis summary without raw audio.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["transcript", "audio_upload", "microphone", "demo", "family_check"],
+          "maxLength": 32
+        },
+        "scamCategory": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"],
+          "maxLength": 16
+        },
+        "riskScore": {
+          "type": "number"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "transcriptSnippet": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "requestedAction": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "safeResponse": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "recommendedActions": {
+          "type": "array"
+        },
+        "detectedTactics": {
+          "type": "array"
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "sourceType",
+        "scamCategory",
+        "riskLevel",
+        "riskScore",
+        "summary",
+        "transcriptSnippet",
+        "requestedAction",
+        "safeResponse",
+        "recommendedActions",
+        "detectedTactics",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TrustedContact": {
+      "title": "TrustedContact",
+      "description": "User-saved trusted family member or friend for quick safety verification.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "relationship": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "preferredChannel": {
+          "type": "string",
+          "enum": ["sms", "whatsapp", "email", "call"],
+          "maxLength": 20
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "relationship",
+        "preferredChannel",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profile and privacy preferences. Isolated to owning verified user."
+    },
+    "/users/{userId}/incidents/{incidentId}": {
+      "schema": {
+        "$ref": "#/entities/IncidentRecord"
+      },
+      "description": "User-scoped scam analysis records stored as native maps and lists."
+    },
+    "/users/{userId}/trustedContacts/{contactId}": {
+      "schema": {
+        "$ref": "#/entities/TrustedContact"
+      },
+      "description": "User-scoped trusted verification contacts."
+    }
+  }
+}
